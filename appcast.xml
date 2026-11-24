@@ -3,18 +3,41 @@
     <channel>
         <title>teebe</title>
         <item>
-            <title>0.8.1</title>
-            <pubDate>Tue, 06 Oct 2026 18:25:33 +0000</pubDate>
-            <sparkle:version>0.8.1</sparkle:version>
-            <sparkle:shortVersionString>0.8.1</sparkle:shortVersionString>
+            <title>0.9.0</title>
+            <pubDate>Tue, 24 Nov 2026 13:48:37 +0000</pubDate>
+            <sparkle:version>0.9.0</sparkle:version>
+            <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[### Fixed
-- **Lower background CPU use.** teebe uses much less CPU in the background
-  when you have many recent Codex sessions. It no longer re-reads every Codex
-  session file on each status check.
+            <description sparkle:format="markdown"><![CDATA[### Added
+- **What each agent is doing.** A worktree with an agent shows the task it was
+  given under the branch name and, while it waits for you, what it is asking.
+  Hover a line that does not fit and it slides. The text comes from Claude Code
+  and Codex logs on your Mac and is shown only in teebe.
+- **Agents in the menu bar.** A menu bar item counts the agents waiting for you
+  and the agents working, across all your repositories, and its menu lists them
+  with their question or task. With it on, you can hide the Dock icon and use
+  teebe from the menu bar.
+- **Jump to the agent's terminal.** Choose an agent in the menu and teebe brings
+  its cmux terminal to the front when it can verify the session. Otherwise it
+  opens teebe on that worktree. A setting picks which of the two a click does.
+- **Diffs that are easier to read.** The diff preview colors code by language,
+  marks the words that changed inside edited lines, and can hide changes that
+  only touch whitespace (press W). Each has a toggle in the preview header.
+- **Agent options in one place.** Settings, under Integrations, holds what the
+  rows show, whether the task is the first or the latest prompt, and everything
+  about the menu bar item.
+
+### Changed
+- An agent started in one repository but working in another is shown on the
+  worktree where it works.
+- The diff preview, Settings, What's New and Keyboard Shortcuts share the main
+  window's translucent background.
+- Selecting a worktree is instant. The highlight no longer fades in.
+- The notice shown after deleted worktrees are cleaned up leaves on its own
+  after a few seconds, and slides on hover when it does not fit.
 ]]></description>
-            <enclosure url="https://github.com/klein-t/teebe/releases/download/v0.8.1/teebe-v0.8.1.zip" length="3803771" type="application/octet-stream" sparkle:edSignature="WbgvtR0FllsXt63w2nXoFFcScxEaTOQnj9egT1euZ2+GJjeJX+8qNxrYmeWDL/qVhp4Fj7tbJ9UL3eDaDFQECQ=="/>
+            <enclosure url="https://github.com/klein-t/teebe/releases/download/v0.9.0/teebe-v0.9.0.zip" length="4195117" type="application/octet-stream" sparkle:edSignature="PBNp8bVimtS5PiPJcnZL0q1+glY9ulfR70aqwYSBRF7zDcKRhb6kGCyWMcThzvSEBHlL7fFzfM5i2LrV873zCg=="/>
         </item>
     </channel>
 </rss>
