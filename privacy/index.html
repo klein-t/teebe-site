@@ -38,7 +38,7 @@
 
   <main class="legal">
     <h1>Privacy</h1>
-    <p class="updated">Last updated 27 October 2026</p>
+    <p class="updated">Last updated 8 December 2026</p>
 
     <p>
       teebe is a local macOS app. The short version: we count downloads and
@@ -92,22 +92,47 @@
     </p>
 
     <h2>What teebe does on your Mac</h2>
-<p>
-teebe reads your files and git locally. Apart from the update check above,
-the only network traffic it causes is <strong>git fetch</strong> to your
-own remotes: with Fetch automatically on (the default) it fetches from
-<code>origin</code> in the background at most once every five minutes per
-repository, and Refresh fetches right away. These requests go straight from
-your Mac to your git host; teebe sees nothing of them. You can turn
-background fetch off in Settings, and turn automatic update checks off too.
-</p>
-<p>
-If you choose to install the optional Claude Code hook (in Settings), teebe
-adds an entry to <code>~/.claude/settings.json</code> so it can notice when
-a Claude Code turn ends. It leaves your other hook settings untouched.
-</p>
+    <p>
+      teebe reads the following on your Mac. None of it is sent to us or to
+      anyone else.
+    </p>
+    <ul>
+      <li><strong>Your repositories.</strong> The folders you add and their git worktrees, to show worktrees, changes, files and diffs.</li>
+      <li><strong>Claude Code logs.</strong> The session logs in <code>~/.claude/projects</code> of sessions in your worktrees that are running or were active in the last 30 minutes, and the small files in <code>~/.claude/sessions</code> that list running sessions.</li>
+      <li><strong>Codex logs.</strong> The session files in <code>~/.codex/sessions</code> of sessions active in the last 30 minutes. While teebe is open, it also reads the lines Codex adds to them, to notice when a turn ends.</li>
+      <li><strong>Running processes.</strong> Which processes are working inside your worktrees. When you choose an agent in the menu bar list, teebe also looks up that session's process and its cmux terminal to bring it to the front. That lookup happens only on the click.</li>
+    </ul>
+    <p>
+      To tell whether an agent is working or waiting for you, and to show the
+      task it was given and, while it waits, what it is asking you, teebe reads
+      at most the first 512 KB and the last 256 KB of each log. That text appears as one line of up to 240 characters in teebe's
+      window and its menu bar item. It is kept in memory only: it is not written
+      to disk, not put in notifications and not sent anywhere. You can hide it
+      in Settings, under Integrations. teebe still reads the logs to show each
+      agent's state.
+    </p>
+    <p>
+      teebe saves its own settings, such as your list of repositories and your
+      preferences, in <code>~/Library/Application Support/teebe/state.json</code>.
+      That file holds no text from agent logs.
+    </p>
+    <p>
+      Apart from the update check above, the only network traffic teebe causes
+      is <strong>git fetch</strong> to your own remotes: with Fetch
+      automatically on (the default) it fetches from <code>origin</code> in the
+      background at most once every five minutes per repository, and Refresh
+      fetches right away. These requests go straight from your Mac to your git
+      host; teebe sees nothing of them. You can turn background fetch off in
+      Settings, and turn automatic update checks off too.
+    </p>
+    <p>
+      If you choose to install the optional Claude Code hook (in Settings),
+      teebe adds an entry to <code>~/.claude/settings.json</code> so it can
+      notice when a Claude Code turn ends. It leaves your other hook settings
+      untouched.
+    </p>
 
-<h2>If this ever changes</h2>
+    <h2>If this ever changes</h2>
     <p>
       If we ever add in-app analytics, it will be <strong>opt-in</strong> and
       this page will be updated first.
