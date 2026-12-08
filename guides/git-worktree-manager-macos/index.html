@@ -41,7 +41,7 @@
     "@type": "Article",
     "headline": "Git worktree managers for macOS: what to look for",
     "description": "What a git worktree manager does, why a standalone one suits AI agent workflows, and an honest look at the macOS tools available today.",
-    "image": "https://teebe.io/assets/teebe-diff.png",
+    "image": "https://teebe.io/assets/teebe-0.8-diff.png",
     "author": { "@type": "Person", "name": "Klein Tahiraj", "url": "https://github.com/klein-t" },
     "publisher": { "@type": "Organization", "name": "teebe", "logo": { "@type": "ImageObject", "url": "https://teebe.io/assets/logo.png" } },
     "mainEntityOfPage": "https://teebe.io/guides/git-worktree-manager-macos/",
@@ -210,10 +210,18 @@
     </p>
 
     <div class="install" style="margin-top:28px">
-      <code>curl -fsSL https://teebe.io/install.sh | bash</code>
-      <button class="copy" type="button" aria-label="Copy install command">Copy</button>
+      <code>brew install --cask klein-t/tap/teebe</code>
+      <button class="copy" type="button" aria-label="Copy Homebrew install command">Copy</button>
     </div>
-    <p class="sub" style="text-align:center">Free · open source · macOS 14+. <a href="/">Back to teebe.io →</a></p>
+    <details class="install-alternatives">
+      <summary>Other installation methods</summary>
+      <p>Without Homebrew, run this in your terminal:</p>
+      <div class="install">
+        <code>curl -fsSL https://teebe.io/install.sh | bash</code>
+        <button class="copy" type="button" aria-label="Copy shell install command">Copy</button>
+      </div>
+    </details>
+    <p class="sub" style="text-align:center">Free · open source · macOS 14+ · Apple Silicon. <a href="/">Back to teebe.io →</a></p>
   </main>
 
   <footer>
@@ -233,22 +241,6 @@
     });
   </script>
 
-  <!-- Page-view beacon -> dl.teebe.io/px (Cloudflare Analytics Engine). See /privacy/. -->
-  <script>
-    (function () {
-      try {
-        if (location.hostname !== 'teebe.io') return; // local files, localhost, mirrors
-        if (/[?&]dev=1/.test(location.search)) localStorage.setItem('tb_dev', '1'); // sticky per browser
-        var v = sessionStorage.getItem('tb_seen') ? 0 : 1;
-        if (v) sessionStorage.setItem('tb_seen', '1');
-        var dev = localStorage.getItem('tb_dev') ? 1 : 0;
-        var ref = '';
-        try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
-        new Image().src = 'https://dl.teebe.io/px?p=' + encodeURIComponent(location.pathname)
-          + '&v=' + v + (ref ? '&r=' + encodeURIComponent(ref) : '') + (dev ? '&dev=1' : '')
-          + '&t=' + Date.now();
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>

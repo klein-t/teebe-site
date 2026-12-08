@@ -69,12 +69,11 @@
     "url": "https://teebe.io/",
     "installUrl": "https://teebe.io/install.sh",
     "downloadUrl": "https://github.com/klein-t/teebe/releases/latest",
-    "softwareVersion": "0.8.1",
+    "softwareVersion": "0.9.0",
     "releaseNotes": "https://teebe.io/changelog/",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "screenshot": [
-      "https://teebe.io/assets/teebe-hero.png",
-      "https://teebe.io/assets/teebe-diff.png"
+      "https://teebe.io/assets/teebe-0.8-diff.png"
     ],
     "featureList": [
       "One status mark per worktree: agent working, uncommitted changes, not merged, merged and safe to delete",
@@ -1146,7 +1145,7 @@
   </main>
 
   <footer>
-    <p>© teebe · <a href="https://github.com/klein-t/teebe" rel="noopener">GitHub</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy/">Privacy</a> · <!--email_off--><a href="mailto:hello@teebe.io">Contact</a><!--/email_off--> · macOS only · <span id="version">v0.8.1 · beta</span></p>
+    <p>© teebe · <a href="https://github.com/klein-t/teebe" rel="noopener">GitHub</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy/">Privacy</a> · <!--email_off--><a href="mailto:hello@teebe.io">Contact</a><!--/email_off--> · macOS only · <span id="version">v0.9.0 · beta</span></p>
     <nav class="directory-listings" aria-label="Directory listings">
       <span>Listed in</span>
       <a href="https://github.com/jaywcjlove/awesome-mac#version-control" rel="noopener">Awesome Mac</a>
@@ -1515,24 +1514,6 @@
     })();
   </script>
 
-  <!-- Page-view beacon -> dl.teebe.io/px (Cloudflare Analytics Engine). No cookies,
-       no fingerprint: a per-tab sessionStorage flag only tells a "visit" (first
-       load) from a "view". Bots that don't run JS never fire it. See /privacy/. -->
-  <script>
-    (function () {
-      try {
-        if (location.hostname !== 'teebe.io') return; // local files, localhost, mirrors
-        if (/[?&]dev=1/.test(location.search)) localStorage.setItem('tb_dev', '1'); // sticky per browser
-        var v = sessionStorage.getItem('tb_seen') ? 0 : 1;
-        if (v) sessionStorage.setItem('tb_seen', '1');
-        var dev = localStorage.getItem('tb_dev') ? 1 : 0;
-        var ref = '';
-        try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
-        new Image().src = 'https://dl.teebe.io/px?p=' + encodeURIComponent(location.pathname)
-          + '&v=' + v + (ref ? '&r=' + encodeURIComponent(ref) : '') + (dev ? '&dev=1' : '')
-          + '&t=' + Date.now();
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>
